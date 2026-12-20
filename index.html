@@ -291,7 +291,7 @@ function go(id,np,force){
 /* ---------- Cooking mode ---------- */
 function startCook(){
   if(SR&&!ctlSet){openD($("#ctld"));return}
-  steps=loc(cur).st;i=0;go("cook");show();flash(micPref&&SR?t(S.dx=="half"?"hint2":"hint"):"");
+  steps=loc(cur).st;i=0;go("cook");show();flash(micPref&&SR?t(halfNow()?"hint2":"hint"):"");
   try{navigator.wakeLock.request("screen").then(l=>lock=l)}catch(_){}
 }
 const stepText=()=>`${t("step")} ${i+1}. ${steps[i]}`;
@@ -304,6 +304,9 @@ function show(){
 const ui=()=>{$("#bp").textContent=paused?"▶ "+t("play"):"⏸ "+t("pause")};
 let speakAt=0,listening=false,fails=0,needTap=false,speaking=false,spoken="",spokeAt=0,startedAt=0,uid=0,hold=false;
 const plain=x=>x.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+/* If the app reads in one language but listens for commands in another, it cannot tell its own voice apart from the user's,
+   so the mic pauses while it reads (same as the iPhone mode) */
+const halfNow=()=>S.dx=="half"||(S.lang=="ms")!=(S.vl=="ms");
 /* Malay voice: use a Malay (ms) voice if the phone has one, otherwise Indonesian (very close), otherwise ask the phone for ms-MY */
 let MSV=null;
 const msVoice=()=>{if(MSV)return MSV;try{const vs=speechSynthesis.getVoices()||[],f=p=>vs.find(v=>(v.lang||"").replace("_","-").toLowerCase().startsWith(p));MSV=f("ms")||f("id")||null}catch(_){}return MSV};
@@ -311,7 +314,7 @@ try{speechSynthesis.addEventListener("voiceschanged",()=>{MSV=null;msVoice()})}c
 function speak(x){
   speechSynthesis.cancel();if(muted)return;
   const u=new SpeechSynthesisUtterance(x),id=++uid;u.rate=rate;u.volume=vol;u.lang="en-US";if(S.lang=="ms"){u.lang="ms-MY";const v=msVoice();if(v){u.voice=v;u.lang=v.lang}}spoken=plain(x);speakAt=Date.now();
-  if(S.dx=="half"&&want&&rec){hold=true;try{rec.abort()}catch(_){}updateMic()}
+  if(halfNow()&&want&&rec){hold=true;try{rec.abort()}catch(_){}updateMic()}
   u.onstart=()=>{if(id!=uid)return;speaking=true;startedAt=Date.now()};
   const fin=()=>{if(id!=uid)return;speaking=false;spokeAt=Date.now();lastX="";if(hold){hold=false;updateMic();setTimeout(startRec,250)}};
   u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);

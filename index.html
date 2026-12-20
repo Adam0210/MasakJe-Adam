@@ -15,7 +15,7 @@
 [data-theme=dark]{--bg:#14101F;--card:#211B33;--ink:#F4EEFF;--mut:#C2B8DE;--pri:#FFB347;--onp:#1A1100;--sec:#4FE3D0;--acc:#C77DFF;--bd:#3F3560;--hd:linear-gradient(120deg,#3B1F6E,#6A2C91 60%,#B5367A);--hdt:#fff;--sh:0 6px 18px rgba(0,0,0,.5)}
 [data-theme=hc]{--bg:#000;--card:#000;--ink:#fff;--mut:#fff;--pri:#FFE600;--onp:#000;--sec:#00FFFF;--acc:#FFE600;--bd:#fff;--hd:#000;--hdt:#fff;--sh:none;--bw:4px}
 *{box-sizing:border-box}
-body{margin:0;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,"Segoe UI",Roboto,sans-serif}
+body{margin:0;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font:1.0625rem/1.4 system-ui,"Segoe UI",Roboto,sans-serif}
 [hidden]{display:none!important}
 .sc{max-width:760px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));display:flex;flex-direction:column;gap:10px;min-height:100vh;min-height:100dvh}
 button,input,select,summary{font:inherit;color:var(--ink)}
@@ -49,6 +49,7 @@ table{width:100%;border-collapse:collapse}.ict th{text-align:left;font-size:.85r
 #sn{margin:0;font-weight:800;color:var(--pri);font-size:1.15rem}
 #pg{height:12px;border-radius:6px;background:var(--bd);overflow:hidden}#pg i{display:block;height:100%;background:linear-gradient(90deg,var(--sec),var(--pri));transition:width .25s}
 #card{cursor:pointer;flex:1;display:flex;align-items:center;padding:20px;border-radius:24px;background:var(--card);border:var(--bw) solid var(--bd);box-shadow:var(--sh)}
+#fsv{display:flex;align-items:center;justify-content:center;min-width:4.2em;font-weight:800;font-size:1.1rem}
 #stp{margin:0;font-size:var(--fs);line-height:1.25;font-weight:800}
 #tm{min-height:1.5em;font-weight:800;font-size:1.3rem;color:var(--sec)}
 .hd{min-height:2.7em;margin:0;padding:8px 12px;border-radius:12px;background:var(--card);border:var(--bw) dashed var(--bd);font-size:.95rem}
@@ -122,7 +123,7 @@ dialog h3{margin:12px 0 2px}dialog ul{margin:0;padding-left:20px}
   <h3 data-i="theme"></h3>
   <div class="seg"><button class="th" data-th="light" data-i="light"></button><button class="th" data-th="dark" data-i="dark"></button><button class="th" data-th="hc" data-i="hc"></button></div>
   <h3 data-i="size"></h3>
-  <div class="seg"><button id="fm" aria-label="Smaller text">A−</button><button id="fp" aria-label="Larger text">A+</button></div>
+  <div class="seg"><button id="fm" aria-label="Smaller text">A−</button><output id="fsv" aria-live="polite">100%</output><button id="fp" aria-label="Larger text">A+</button></div>
   <h3 data-i="vlang"></h3>
   <div class="seg"><button class="vlb" data-v="en">English</button><button class="vlb" data-v="ms">Bahasa Melayu</button></div>
   <h3 data-i="dxh"></h3>
@@ -266,6 +267,9 @@ function applyLang(){
 function applyTheme(){
   document.documentElement.dataset.theme=S.theme;
   document.documentElement.style.setProperty("--fs",S.fs+"px");
+  /* Whole-app text size follows the A-/A+ setting (kept between 85% and 140% so screens still fit) */
+  document.documentElement.style.fontSize=(16*Math.min(1.4,Math.max(.85,S.fs/34)))+"px";
+  const fv=$("#fsv");if(fv){fv.textContent=Math.round(S.fs/34*100)+"%";$("#fm").disabled=S.fs<=24;$("#fp").disabled=S.fs>=64}
   $$(".th").forEach(b=>b.setAttribute("aria-pressed",b.dataset.th==S.theme));
   $("meta[name=theme-color]").content={light:"#FF6B3D",dark:"#14101F",hc:"#000000"}[S.theme];
 }

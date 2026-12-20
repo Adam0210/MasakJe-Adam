@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FF6B3D">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MasakJe">
 <title>MasakJe - Hands-Free Budget Cooking</title>
@@ -128,15 +128,18 @@ dialog h3{margin:12px 0 2px}dialog ul{margin:0;padding-left:20px}
   <h3 data-i="dxh"></h3>
   <div class="seg"><button class="dxb" data-d="full" data-i="dxf"></button><button class="dxb" data-d="half" data-i="dxn"></button></div>
   <p class="mut" data-i="dxt"></p>
+  <button id="ctlr" data-i="ctlr"></button><p class="mut" id="ctlrm"></p>
   <h3 data-i="vt"></h3><p class="mut" data-i="vth"></p><p class="hd"></p>
 </section>
 
+<dialog id="stopd"><h2 data-i="stopq"></h2><p data-i="stopm"></p><button id="sy" class="big" data-i="stopy" style="width:100%"></button><button id="sk" data-i="stopn" style="width:100%;margin-top:10px"></button></dialog>
+<dialog id="ctld"><h2 data-i="ctlq"></h2><button id="cv" class="big" data-i="ctlv" style="width:100%"></button><p class="mut" data-i="ctlvd"></p><button id="cb" data-i="ctlb" style="width:100%"></button><p class="mut" data-i="ctlbd"></p></dialog>
 <dialog id="help"><h2 data-i="help"></h2><div id="hbody"></div><button id="hx" class="big" data-i="close" style="width:100%;margin-top:12px"></button></dialog>
 
 <script>
 /* ---------- Translations (interface only; recipe text stays in English) ---------- */
-const T={en:{hi:"Hi{n}! What would you like to cook today?",search:"Search recipes",all:"All",bf:"Breakfast",lu:"Lunch",di:"Dinner",de:"Dessert",eq:"Equipment",bud:"Budget",any:"Any",clr:"Clear filters",none:"0 recipes match",fb:"Showing recipes for your equipment instead (over budget):",ps:"/ serving",start:"Start cooking",ing:"Ingredients",eqn:"Equipment needed",cost:"Total estimated cost",back:"Back",home:"Home",mic:"Mic",on:"ON",off:"OFF",step:"Step",of:"of",next:"Next",pause:"Pause",play:"Play",rep:"Repeat",done:"Cooking complete!",exp:"Explore recipes",again:"Cook again",set:"Settings",lang:"Language",name:"Your name (optional)",theme:"Display mode",light:"Light",dark:"Dark",hc:"High contrast",size:"Text size",heard:"Heard",err:"Didn't catch that. Please try again or tap a button below.",help:"Help",close:"Close",wel:"Welcome to MasakJe!",ask:"What should we call you?",cont:"Continue",skip:"Skip for now",also:"Also needs:",fb2:"Other recipes you might like:",net:"Voice needs an internet connection.",vt:"Voice test",vth:"Say a command such as next, back or pause. The line below shows what the app heard.",nomatch:"not a command",vlang:"Voice command language",hint:"Say “next”, “back”, “repeat” or “pause” at any time, even while I am reading.",dxh:"While the app reads aloud",dxf:"Keep listening",dxn:"Pause the mic",dxt:"Keep listening lets you say pause or any command at any time. If the reading sounds quiet or cuts out on your phone, choose Pause the mic.",note:"Cooking times are approximate and may vary with the equipment used. All prices are unverified estimates for ingredient portions, not the price of full packages."},
-ms:{hi:"Hai{n}! Apa awak nak masak hari ini?",search:"Cari resipi",all:"Semua",bf:"Sarapan",lu:"Makan tengah hari",di:"Makan malam",de:"Pencuci mulut",eq:"Peralatan",bud:"Bajet",any:"Semua",clr:"Kosongkan penapis",none:"0 resipi sepadan",fb:"Menunjukkan resipi ikut peralatan anda (melebihi bajet):",ps:"/ hidangan",start:"Mula memasak",ing:"Bahan-bahan",eqn:"Peralatan diperlukan",cost:"Jumlah anggaran kos",back:"Kembali",home:"Utama",mic:"Mik",on:"HIDUP",off:"MATI",step:"Langkah",of:"daripada",next:"Seterusnya",pause:"Jeda",play:"Main",rep:"Ulang",done:"Memasak selesai!",exp:"Terokai resipi",again:"Masak semula",set:"Tetapan",lang:"Bahasa",name:"Nama anda (pilihan)",theme:"Mod paparan",light:"Cerah",dark:"Gelap",hc:"Kontras tinggi",size:"Saiz teks",heard:"Didengar",err:"Tidak dapat dengar. Cuba lagi atau tekan butang di bawah.",help:"Bantuan",close:"Tutup",wel:"Selamat datang ke MasakJe!",ask:"Apa nama panggilan awak?",cont:"Teruskan",skip:"Langkau buat masa ini",also:"Turut perlu:",fb2:"Resipi lain yang mungkin anda suka:",net:"Suara memerlukan sambungan internet.",vt:"Ujian suara",vth:"Sebut arahan seperti next, back atau pause. Baris di bawah menunjukkan apa yang didengar.",nomatch:"bukan arahan",vlang:"Bahasa arahan suara",hint:"Sebut “next”, “back”, “repeat” atau “pause”, atau “seterusnya”, “kembali”, “ulang”, “berhenti” bila-bila masa, walaupun aplikasi sedang membaca.",dxh:"Semasa aplikasi membaca",dxf:"Terus mendengar",dxn:"Jeda mik",dxt:"Terus mendengar membolehkan anda sebut pause atau arahan lain bila-bila masa. Jika bacaan perlahan atau terputus, pilih Jeda mik.",note:"Masa memasak adalah anggaran dan berbeza ikut peralatan. Semua harga ialah anggaran belum disahkan untuk kadar bahan, bukan harga pek penuh."}};
+const T={en:{hi:"Hi{n}! What would you like to cook today?",search:"Search recipes",all:"All",bf:"Breakfast",lu:"Lunch",di:"Dinner",de:"Dessert",eq:"Equipment",bud:"Budget",any:"Any",clr:"Clear filters",none:"0 recipes match",fb:"Showing recipes for your equipment instead (over budget):",ps:"/ serving",start:"Start cooking",ing:"Ingredients",eqn:"Equipment needed",cost:"Total estimated cost",back:"Back",home:"Home",mic:"Mic",on:"ON",off:"OFF",step:"Step",of:"of",next:"Next",pause:"Pause",play:"Play",rep:"Repeat",done:"Cooking complete!",exp:"Explore recipes",again:"Cook again",set:"Settings",lang:"Language",name:"Your name (optional)",theme:"Display mode",light:"Light",dark:"Dark",hc:"High contrast",size:"Text size",heard:"Heard",err:"Didn't catch that. Please try again or tap a button below.",help:"Help",close:"Close",wel:"Welcome to MasakJe!",ask:"What should we call you?",cont:"Continue",skip:"Skip for now",also:"Also needs:",fb2:"Other recipes you might like:",net:"Voice needs an internet connection.",vt:"Voice test",vth:"Say a command such as next, back or pause. The line below shows what the app heard.",nomatch:"not a command",vlang:"Voice command language",hint:"Say “next”, “back”, “repeat” or “pause” at any time, even while I am reading.",dxh:"While the app reads aloud",dxf:"Keep listening",dxn:"Pause the mic",dxt:"Keep listening lets you say pause or any command at any time. If the reading sounds quiet or cuts out on your phone, choose Pause the mic.",lis:"Listening…",rdg:"Reading…",tap:"Tap to listen",hint2:"Wait until I finish reading the step, then say next, back, repeat or pause.",tapm:"The mic stopped. Tap anywhere on the screen to turn it back on.",stopq:"Stop cooking?",stopm:"You will leave this recipe and lose your place.",stopy:"Yes, stop",stopn:"Keep cooking",ctlq:"How do you want to control the cooking steps?",ctlv:"🎤 Use voice",ctlvd:"Say next, back, repeat, pause or play. Speak when the mic button shows Listening…",ctlb:"👆 Use buttons",ctlbd:"Tap the big buttons on the screen. You can turn the mic on later.",ctlr:"Show voice guide again",ctld:"The voice guide will show the next time you start cooking.",le:"or less",note:"Cooking times are approximate and may vary with the equipment used. All prices are unverified estimates for ingredient portions, not the price of full packages."},
+ms:{hi:"Hai{n}! Apa awak nak masak hari ini?",search:"Cari resipi",all:"Semua",bf:"Sarapan",lu:"Makan tengah hari",di:"Makan malam",de:"Pencuci mulut",eq:"Peralatan",bud:"Bajet",any:"Semua",clr:"Kosongkan penapis",none:"0 resipi sepadan",fb:"Menunjukkan resipi ikut peralatan anda (melebihi bajet):",ps:"/ hidangan",start:"Mula memasak",ing:"Bahan-bahan",eqn:"Peralatan diperlukan",cost:"Jumlah anggaran kos",back:"Kembali",home:"Utama",mic:"Mik",on:"HIDUP",off:"MATI",step:"Langkah",of:"daripada",next:"Seterusnya",pause:"Jeda",play:"Main",rep:"Ulang",done:"Memasak selesai!",exp:"Terokai resipi",again:"Masak semula",set:"Tetapan",lang:"Bahasa",name:"Nama anda (pilihan)",theme:"Mod paparan",light:"Cerah",dark:"Gelap",hc:"Kontras tinggi",size:"Saiz teks",heard:"Didengar",err:"Tidak dapat dengar. Cuba lagi atau tekan butang di bawah.",help:"Bantuan",close:"Tutup",wel:"Selamat datang ke MasakJe!",ask:"Apa nama panggilan awak?",cont:"Teruskan",skip:"Langkau buat masa ini",also:"Turut perlu:",fb2:"Resipi lain yang mungkin anda suka:",net:"Suara memerlukan sambungan internet.",vt:"Ujian suara",vth:"Sebut arahan seperti next, back atau pause. Baris di bawah menunjukkan apa yang didengar.",nomatch:"bukan arahan",vlang:"Bahasa arahan suara",hint:"Sebut “next”, “back”, “repeat” atau “pause”, atau “seterusnya”, “kembali”, “ulang”, “berhenti” bila-bila masa, walaupun aplikasi sedang membaca.",dxh:"Semasa aplikasi membaca",dxf:"Terus mendengar",dxn:"Jeda mik",dxt:"Terus mendengar membolehkan anda sebut pause atau arahan lain bila-bila masa. Jika bacaan perlahan atau terputus, pilih Jeda mik.",lis:"Mendengar…",rdg:"Membaca…",tap:"Tekan untuk dengar",hint2:"Tunggu sehingga langkah habis dibaca, kemudian sebut next, back, repeat atau pause.",tapm:"Mik berhenti. Tekan di mana-mana pada skrin untuk hidupkan semula.",stopq:"Berhenti memasak?",stopm:"Anda akan keluar dari resipi ini dan kehilangan langkah semasa.",stopy:"Ya, berhenti",stopn:"Teruskan memasak",ctlq:"Bagaimana anda mahu mengawal langkah memasak?",ctlv:"🎤 Guna suara",ctlvd:"Sebut next, back, repeat, pause atau play. Bercakap apabila butang mik menunjukkan Mendengar…",ctlb:"👆 Guna butang",ctlbd:"Tekan butang besar pada skrin. Anda boleh hidupkan mik kemudian.",ctlr:"Tunjuk panduan suara semula",ctld:"Panduan suara akan dipaparkan apabila anda mula memasak nanti.",le:"ke bawah",note:"Masa memasak adalah anggaran dan berbeza ikut peralatan. Semua harga ialah anggaran belum disahkan untuk kadar bahan, bukan harga pek penuh."}};
 
 /* ---------- Recipes: id, name, category, equipment tags, equipment text, cost RM, emoji, hue, ingredients "name|qty;..." , steps "a|b|c" ---------- */
 const RC=(id,n,c,eq,et,cost,e,h,ing,st)=>({id,n,c,eq,et,cost,e,h,I:ing.split(";").map(s=>s.split("|")),st:st.split("|")});
@@ -165,9 +168,9 @@ const CATS=["all","bf","lu","di","de"];
 /* ---------- State ---------- */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(_){return null}};
-const S={name:LS("name")||"",lang:LS("lang")||"en",theme:LS("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),fs:+LS("fs")||34,vl:LS("vl")||"en",dx:LS("dx")||"full"};
+const S={name:LS("name")||"",lang:LS("lang")||"en",theme:LS("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),fs:+LS("fs")||34,vl:LS("vl")||"en",dx:LS("dxu")||(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1)?"half":"full")};
 const t=k=>T[S.lang][k]||T.en[k];
-let cat="all",eqs=new Set(),bud=null,q="",cur=R[0],steps=[],i=0,paused=false,muted=false,rate=1,vol=1,micPref=true,want=false,rec,scr="home",prev="home",tmr=0,tEnd=0,lock;
+let cat="all",eqs=new Set(),bud=null,q="",cur=R[0],steps=[],i=0,paused=false,muted=false,rate=1,vol=1,micPref=LS("ctl")!="buttons",want=false,rec,scr="home",prev="home",tmr=0,tEnd=0,lock;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1);
 
@@ -226,7 +229,7 @@ function home(){
   $("#tabs").innerHTML=CATS.map(c=>`<button role="tab" aria-selected="${cat==c}" data-c="${c}">${t(c)}</button>`).join("");
   $("#eqlist").innerHTML=EQS.map(([k,l])=>`<label><input type="checkbox" value="${k}" ${eqs.has(k)?"checked":""}>${l}</label>`).join("");
   $("#dd").firstElementChild.textContent=t("eq")+(eqs.size?` (${eqs.size})`:"");
-  $("#tags").innerHTML=[...eqs].map(k=>`<button data-t="eq:${k}" aria-label="Remove ${k}">${k} ×</button>`).join("")+(bud!=null?`<button data-t="bud" aria-label="Remove budget">≤ RM ${bud} ×</button>`:"");
+  $("#tags").innerHTML=[...eqs].map(k=>`<button data-t="eq:${k}" aria-label="Remove ${k}">${k} ×</button>`).join("")+(bud!=null?`<button data-t="bud" aria-label="Remove budget">RM ${bud} ${t("le")} ×</button>`:"");
   const any=cat!="all"||eqs.size||bud!=null||q;$("#clr").hidden=!any;
   const base=R.filter(r=>(cat=="all"||r.c==cat)&&(!q||r.n.toLowerCase().includes(q)));
   const full=r=>r.eq.every(e=>eqs.has(e));
@@ -244,7 +247,7 @@ function applyLang(){
   document.documentElement.lang=S.lang;
   $$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
   $$("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));
-  $("#bud").innerHTML=`<option value="">${t("bud")}: ${t("any")}</option>`+[3,5,8,10].map(v=>`<option value="${v}" ${bud===v?"selected":""}>${t("bud")}: ≤ RM ${v}</option>`).join("");
+  $("#bud").innerHTML=`<option value="">${t("bud")}: ${t("any")}</option>`+[3,5,8,10].map(v=>`<option value="${v}" ${bud===v?"selected":""}>${t("bud")}: RM ${v} ${t("le")}</option>`).join("");
   $$(".lg").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==S.lang));
   $$(".vlb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==S.vl));
   $$(".dxb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d==S.dx));
@@ -257,9 +260,14 @@ function applyTheme(){
   $$(".th").forEach(b=>b.setAttribute("aria-pressed",b.dataset.th==S.theme));
   $("meta[name=theme-color]").content={light:"#FF6B3D",dark:"#14101F",hc:"#000000"}[S.theme];
 }
-const save=()=>{LS("dx",S.dx);LS("vl",S.vl);LS("name",S.name);LS("lang",S.lang);LS("theme",S.theme);LS("fs",S.fs)};
-function go(id,np){
+const save=()=>{LS("vl",S.vl);LS("name",S.name);LS("lang",S.lang);LS("theme",S.theme);LS("fs",S.fs)};
+let pend="home",ctlSet=!!LS("ctl");
+function go(id,np,force){
   if(id=="prev")id=prev;
+  if(!force&&scr=="cook"&&!["cook","set","done"].includes(id)){
+    pend=id;if(np){try{history.pushState({s:"cook"},"")}catch(_){}}
+    speechSynthesis.cancel();paused=true;ui();openD($("#stopd"));if(micPref)speak("Stop cooking? Say yes or no.");return;
+  }
   const was=scr;
   if(id=="set")prev=scr;
   speechSynthesis.cancel();
@@ -273,7 +281,8 @@ function go(id,np){
 
 /* ---------- Cooking mode ---------- */
 function startCook(){
-  steps=cur.st;i=0;go("cook");show();flash(micPref&&SR?t("hint"):"");
+  if(SR&&!ctlSet){openD($("#ctld"));return}
+  steps=cur.st;i=0;go("cook");show();flash(micPref&&SR?t(S.dx=="half"?"hint2":"hint"):"");
   try{navigator.wakeLock.request("screen").then(l=>lock=l)}catch(_){}
 }
 const stepText=()=>`Step ${i+1}. ${steps[i]}`;
@@ -284,13 +293,14 @@ function show(){
   paused=false;ui();speak(stepText());
 }
 const ui=()=>{$("#bp").textContent=paused?"▶ "+t("play"):"⏸ "+t("pause")};
-let speaking=false,spoken="",spokeAt=0,startedAt=0,uid=0,hold=false;
+let speakAt=0,listening=false,fails=0,needTap=false,speaking=false,spoken="",spokeAt=0,startedAt=0,uid=0,hold=false;
 const plain=x=>x.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 function speak(x){
   speechSynthesis.cancel();if(muted)return;
-  const u=new SpeechSynthesisUtterance(x),id=++uid;u.rate=rate;u.volume=vol;u.lang="en-US";spoken=plain(x);
-  u.onstart=()=>{if(id!=uid)return;speaking=true;startedAt=Date.now();if(S.dx=="half"&&want&&rec){hold=true;try{rec.stop()}catch(_){}}};
-  const fin=()=>{if(id!=uid)return;speaking=false;spokeAt=Date.now();if(hold){hold=false;startRec()}};
+  const u=new SpeechSynthesisUtterance(x),id=++uid;u.rate=rate;u.volume=vol;u.lang="en-US";spoken=plain(x);speakAt=Date.now();
+  if(S.dx=="half"&&want&&rec){hold=true;try{rec.abort()}catch(_){}updateMic()}
+  u.onstart=()=>{if(id!=uid)return;speaking=true;startedAt=Date.now()};
+  const fin=()=>{if(id!=uid)return;speaking=false;spokeAt=Date.now();lastX="";if(hold){hold=false;updateMic();setTimeout(startRec,250)}};
   u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);
 }
 function next(){
@@ -317,6 +327,7 @@ function unlock(){if(unl)return;unl=true;try{AC=new(window.AudioContext||window.
 document.addEventListener("click",unlock);document.addEventListener("touchend",unlock);
 function beep(){try{const a=AC||new(window.AudioContext||window.webkitAudioContext)();a.resume&&a.resume();[0,.5,1].forEach(d=>{const o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}catch(_){}}
 
+const openD=d=>d.showModal?d.showModal():d.setAttribute("open",""),closeD=d=>d.close?d.close():d.removeAttribute("open"),isD=d=>d.hasAttribute("open");
 const dlg=$("#help"),openH=()=>dlg.showModal?dlg.showModal():dlg.setAttribute("open",""),closeH=()=>dlg.close?dlg.close():dlg.removeAttribute("open"),isH=()=>dlg.hasAttribute("open");
 /* ---------- Voice commands (first match wins) ---------- */
 const CMDS=[],c=(g,say,re,f)=>CMDS.push({g,say,re:new RegExp(re),f});
@@ -342,12 +353,12 @@ c("Display","smaller · zoom out","smaller|zoom out",()=>size(-6));
 c("Navigation","home · exit · quit · menu · close · keluar","\\b(exit|quit|home|menu|close|keluar)\\b",()=>{if(isH())closeH();else go("home")});
 c("Navigation","back · rewind · previous · go back · undo · kembali","\\b(back|rewind|previous|undo|kembali|sebelum)\\b",back);
 c("Navigation","next · skip · forward · go on · done · seterusnya · lepas","\\b(next|skip|forward|go on|done|finished|seterusnya|lepas)\\b",next);
-c("Playback","pause · stop · hold on · wait · diam · berhenti","\\b(pause|stop|hold on|wait|diam|berhenti|tunggu)\\b",pause);
-c("Playback","play · resume · continue · read · start · mula · sambung","\\b(play|resume|continue|read|start|mula|sambung)\\b",play);
+c("Playback","pause · stop · hold on · wait · jeda · diam · berhenti","\\b(pause|stop|hold on|wait|jeda|diam|berhenti|tunggu)\\b",pause);
+c("Playback","play · resume · continue · read · start · main · mula · sambung","\\b(play|resume|continue|read|start|main|mula|sambung)\\b",play);
 const DET=[{re:/start|cook|mula/,f:startCook},{re:/ingredient|bahan/,f:()=>speak(ingText())},{re:/back|home|exit|keluar|kembali/,f:()=>go("home")}];
 const DON=[{re:/again|ulang|restart/,f:startCook},{re:/explore|home|recipes|menu|exit|keluar/,f:()=>go("home")}];
 const W="zero one two three four five six seven eight nine ten".split(" ");
-const VOC="next back repeat pause play stop resume continue step timer minutes seconds louder quieter slower faster bigger smaller mute unmute previous forward rewind ingredients again cost seterusnya kembali ulang berhenti diam mula sambung langkah bahan bantuan tunggu".split(" ");
+const VOC="next back repeat pause play stop resume continue step timer minutes seconds louder quieter slower faster bigger smaller mute unmute previous forward rewind ingredients again cost seterusnya kembali ulang berhenti diam jeda main mula sambung langkah bahan bantuan tunggu".split(" ");
 const FIX={necks:"next",nex:"next",nexed:"next",text:"next",nest:"next",bag:"back",pack:"back",bach:"back",black:"back",paws:"pause",pours:"pause",pose:"pause",paul:"pause",polls:"pause",pawn:"pause",repeats:"repeat",replay:"repeat",repeated:"repeat",clay:"play",pray:"play",plane:"play",stopped:"stop",stops:"stop",steps:"step",stuff:"step",skipped:"skip"};
 const ed=(a,b)=>{const m=a.length,n=b.length;let p=[];for(let j=0;j<=n;j++)p[j]=j;for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[n]};
 const fz=w=>{if(FIX[w])return FIX[w];if(w.length<4||VOC.includes(w)||/\d/.test(w))return w;let b=w,bd=9;for(const v of VOC){const d=ed(w,v);if(d<bd){bd=d;b=v}}return bd<=(w.length>=7?2:1)?b:w};
@@ -369,6 +380,8 @@ let lastX="",lastT=0;
 function handle(alts){
   alts=[].concat(alts);
   if(echoed(alts[0]))return;
+  if(isD($("#stopd"))){const n=norm(alts[0]);flash(`${t("heard")}: "${alts[0].trim()}"`);
+    if(/\b(yes|ya|yeah|yep|ok|okay|stop cooking)\b/.test(n))$("#sy").click();else if(/\b(no|nope|tidak|tak|keep|continue|cancel|teruskan)\b/.test(n))$("#sk").click();return}
   const ms=alts.map(match),h=ms.find(m=>m.k),raw=alts[ms.indexOf(h)]||alts[0];
   if(scr=="set"){flash(`${t("heard")}: "${raw.trim()}" `+(h?"→ "+(h.k.say||"").split(" · ")[0]:"("+t("nomatch")+")"));return}
   if(!h){flash(`${t("heard")}: "${alts[0].trim()}". ${t("err")}`);return}
@@ -380,9 +393,18 @@ function handle(alts){
 }
 
 /* ---------- Speech recognition: 3 alternatives, early action on short commands, auto-restart ---------- */
-const EARLY=/^(next|back|repeat|pause|play)$/,HUSH=/^(stop|wait|hold on|hold|diam|berhenti|tunggu)$/,seen=new Set();
+const EARLY=/^(next|back|repeat|pause|play)$/,HUSH=/^(stop|wait|hold on|hold|jeda|diam|berhenti|tunggu)$/,seen=new Set();
 let lastStart=0;
-const live=on=>$$(".mc").forEach(b=>b.classList.toggle("live",on));
+const live=on=>{listening=on;if(on){fails=0;needTap=false}updateMic()};
+/* Watchdog: iPhone sometimes never fires the end of reading, or refuses a restart. Recover, or ask for one tap. */
+setInterval(()=>{
+  if(!want||!rec)return;
+  if(hold){if(!speechSynthesis.speaking&&!speechSynthesis.pending&&Date.now()-speakAt>1500){hold=false;updateMic();startRec()}return}
+  if(!listening&&Date.now()-lastStart>2000){fails++;if(fails>=1&&!needTap){needTap=true;updateMic();flash(t("tapm"))}startRec()}
+},1000);
+/* Any tap counts as a user gesture, which iPhone needs before it lets the mic start again */
+const revive=()=>{if(want&&!listening&&!hold)startRec()};
+document.addEventListener("touchend",revive,true);document.addEventListener("click",revive,true);
 function startRec(){
   if(!rec||!want||hold)return;
   rec.lang=S.vl=="ms"?"ms-MY":"en-US";lastStart=Date.now();
@@ -406,10 +428,13 @@ function listen(on){
       else if(e.error=="network")flash(t("net"));
     };
   }
-  startRec();
+  startRec();updateMic();
 }
 const sync=()=>listen(micPref&&["detail","cook","done","set"].includes(scr));
-function updateMic(){$$(".mc").forEach(b=>{b.textContent=`🎤 ${t("mic")} ${micPref?t("on"):t("off")}`;b.setAttribute("aria-pressed",micPref)})}
+function updateMic(){
+  const on=micPref&&want,lab=!micPref?`🎤 ${t("mic")} ${t("off")}`:on&&hold?`🔈 ${t("rdg")}`:on&&listening?`🎤 ${t("lis")}`:on&&needTap?`👆 ${t("tap")}`:`🎤 ${t("mic")} ${t("on")}`;
+  $$(".mc").forEach(b=>{b.textContent=lab;b.classList.toggle("live",on&&listening&&!hold);b.setAttribute("aria-pressed",micPref);b.setAttribute("aria-label",`${t("mic")} ${micPref?t("on"):t("off")}`)});
+}
 
 /* ---------- Events ---------- */
 document.addEventListener("click",e=>{
@@ -419,10 +444,10 @@ document.addEventListener("click",e=>{
   else if(b.dataset.t){b.dataset.t=="bud"?(bud=null,$("#bud").value=""):eqs.delete(b.dataset.t.slice(3));home()}
   else if(b.classList.contains("bk"))go(b.dataset.to);
   else if(b.classList.contains("hm"))go("home");
-  else if(b.classList.contains("mc")){micPref=!micPref;updateMic();sync()}
+  else if(b.classList.contains("mc")){if(micPref&&want&&needTap&&!listening){startRec()}else{micPref=!micPref;updateMic();sync()}}
   else if(b.classList.contains("th")){S.theme=b.dataset.th;save();applyTheme()}
   else if(b.classList.contains("lg")){S.lang=b.dataset.l;save();applyLang()}
-  else if(b.classList.contains("dxb")){S.dx=b.dataset.d;save();applyLang()}
+  else if(b.classList.contains("dxb")){S.dx=b.dataset.d;LS("dxu",S.dx);save();applyLang()}
   else if(b.classList.contains("vlb")){S.vl=b.dataset.v;save();applyLang();if(want&&rec)try{rec.stop()}catch(_){}}
 });
 $("#eqlist").onchange=e=>{e.target.checked?eqs.add(e.target.value):eqs.delete(e.target.value);home()};
@@ -435,9 +460,14 @@ $("#wc").onclick=()=>enter($("#wn").value.trim());
 $("#ws").onclick=()=>enter(S.name);
 $("#wn").onkeydown=e=>{if(e.key=="Enter")$("#wc").click()};
 $("#go").onclick=startCook;$("#ex").onclick=()=>go("home");$("#ag").onclick=startCook;
-$("#card").onclick=()=>paused?play():pause();
+$("#card").onclick=()=>{if(needTap)return;paused?play():pause()};
 $("#bn").onclick=next;$("#bb").onclick=back;$("#bp").onclick=()=>paused?play():pause();$("#br").onclick=play;
-$("#bh").onclick=openH;$("#hx").onclick=closeH;
+$("#bh").onclick=openH;
+$("#sy").onclick=()=>{closeD($("#stopd"));go(pend,false,true)};
+$("#sk").onclick=()=>{closeD($("#stopd"));play()};
+$("#cv").onclick=()=>{LS("ctl","voice");ctlSet=true;micPref=true;closeD($("#ctld"));updateMic();startCook()};
+$("#cb").onclick=()=>{LS("ctl","buttons");ctlSet=true;micPref=false;closeD($("#ctld"));updateMic();startCook()};
+$("#ctlr").onclick=()=>{LS("ctl","");ctlSet=false;$("#ctlrm").textContent=t("ctld")};$("#hx").onclick=closeH;
 $("#nm").oninput=e=>{S.name=e.target.value.trim();save();home()};
 $("#fm").onclick=()=>size(-4);$("#fp").onclick=()=>size(4);
 

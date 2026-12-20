@@ -247,7 +247,7 @@ function applyLang(){
   document.documentElement.lang=S.lang;
   $$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
   $$("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));
-  $("#bud").innerHTML=`<option value="">${t("bud")}: ${t("any")}</option>`+[3,5,8,10].map(v=>`<option value="${v}" ${bud===v?"selected":""}>${t("bud")}: RM ${v} ${t("le")}</option>`).join("");
+  $("#bud").innerHTML=`<option value="">${t("bud")}: ${t("any")}</option>`+[3,5,8,10].map(v=>`<option value="${v}" ${bud===v?"selected":""}>RM ${v} ${t("le")}</option>`).join("");
   $$(".lg").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==S.lang));
   $$(".vlb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==S.vl));
   $$(".dxb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d==S.dx));

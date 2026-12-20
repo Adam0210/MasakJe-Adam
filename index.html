@@ -395,9 +395,9 @@ const echoed=x=>{
   return false;
 };
 const match=x=>{const n=norm(x),L=scr=="cook"||scr=="set"?CMDS:scr=="detail"?DET:scr=="done"?DON:[];/* long sentences are conversation, not commands */return{x:n,k:n.split(" ").length>7?null:L.find(y=>y.re.test(n))}};
-let lastX="",lastT=0;
+let lastX="",lastT=0,earlyK=null,earlyT=0;
 /* alts = the recogniser's alternative transcripts; the first one that matches a command wins */
-function handle(alts){
+function handle(alts,early){
   alts=[].concat(alts);
   if(echoed(alts[0]))return;
   if(isD($("#stopd"))){const n=norm(alts[0]);flash(`${t("heard")}: "${alts[0].trim()}"`);
@@ -405,7 +405,11 @@ function handle(alts){
   const ms=alts.map(match),h=ms.find(m=>m.k),raw=alts[ms.indexOf(h)]||alts[0];
   if(scr=="set"){flash(`${t("heard")}: "${raw.trim()}" `+(h?"→ "+(h.k.say||"").split(" · ")[0]:"("+t("nomatch")+")"));return}
   if(!h){flash(`${t("heard")}: "${alts[0].trim()}". ${t("err")}`);return}
+  /* The app acts early on a short word ("next") before the phone finishes the phrase. When the finished phrase
+     ("next step") then arrives for the same command, it is the same request, so it is skipped once. */
+  if(!early&&earlyK===h.k&&Date.now()-earlyT<2500){earlyK=null;return}
   if(h.x===lastX&&Date.now()-lastT<1200)return;
+  earlyK=early?h.k:null;earlyT=Date.now();
   lastX=h.x;lastT=Date.now();
   flash(`${t("heard")}: "${raw.trim()}"`);
   try{navigator.vibrate&&navigator.vibrate(25)}catch(_){}
@@ -441,7 +445,7 @@ function listen(on){
       const r=e.results[k];if(seen.has(k))continue;
       const alts=Array.from(r).map(a=>a.transcript);
       if(r.isFinal){seen.add(k);handle(alts)}
-      else{const n=norm(alts[0]);if(EARLY.test(n)&&!echoed(alts[0])){seen.add(k);handle([alts[0]])}else if(HUSH.test(n)&&speaking&&!echoed(alts[0])){speechSynthesis.cancel()}}}};
+      else{const n=norm(alts[0]);if(EARLY.test(n)&&!echoed(alts[0])){seen.add(k);handle([alts[0]],true)}else if(HUSH.test(n)&&speaking&&!echoed(alts[0])){speechSynthesis.cancel()}}}};
     rec.onend=()=>{live(false);if(want&&!hold)setTimeout(startRec,Date.now()-lastStart<1500?700:60)};
     rec.onerror=e=>{
       if(e.error=="not-allowed"||e.error=="service-not-allowed"){want=false;micPref=false;updateMic();flash("Microphone blocked. Allow mic access, or use the buttons.")}

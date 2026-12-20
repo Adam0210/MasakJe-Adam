@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FF6B3D">
+<meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -14,11 +15,11 @@
 [data-theme=dark]{--bg:#14101F;--card:#211B33;--ink:#F4EEFF;--mut:#C2B8DE;--pri:#FFB347;--onp:#1A1100;--sec:#4FE3D0;--acc:#C77DFF;--bd:#3F3560;--hd:linear-gradient(120deg,#3B1F6E,#6A2C91 60%,#B5367A);--hdt:#fff;--sh:0 6px 18px rgba(0,0,0,.5)}
 [data-theme=hc]{--bg:#000;--card:#000;--ink:#fff;--mut:#fff;--pri:#FFE600;--onp:#000;--sec:#00FFFF;--acc:#FFE600;--bd:#fff;--hd:#000;--hdt:#fff;--sh:none;--bw:4px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,"Segoe UI",Roboto,sans-serif}
+body{margin:0;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,"Segoe UI",Roboto,sans-serif}
 [hidden]{display:none!important}
-.sc{max-width:760px;margin:auto;padding:12px 14px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;min-height:100vh}
+.sc{max-width:760px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));display:flex;flex-direction:column;gap:10px;min-height:100vh;min-height:100dvh}
 button,input,select,summary{font:inherit;color:var(--ink)}
-button{min-height:52px;padding:8px 14px;border-radius:16px;border:var(--bw) solid var(--bd);background:var(--card);font-weight:700;cursor:pointer}
+button{touch-action:manipulation;-webkit-appearance:none;appearance:none;min-height:52px;padding:8px 14px;border-radius:16px;border:var(--bw) solid var(--bd);background:var(--card);font-weight:700;cursor:pointer}
 :focus-visible{outline:4px solid var(--sec);outline-offset:2px}
 .big,[aria-pressed=true],[aria-selected=true]{background:var(--pri);color:var(--onp);border-color:var(--pri)}
 input,select{width:100%;min-height:52px;padding:8px 14px;border-radius:16px;border:var(--bw) solid var(--bd);background:var(--card)}
@@ -37,16 +38,17 @@ summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:p
 .rc{display:grid;grid-template-columns:112px 1fr;gap:12px;width:100%;padding:0;text-align:left;overflow:hidden;margin:0 0 10px;box-shadow:var(--sh)}
 .rb{display:flex;flex-direction:column;gap:2px;padding:10px 12px 10px 0;justify-content:center}.rb span{font-weight:500;font-size:.92rem;color:var(--mut)}.rb .pr{font-weight:800;color:var(--pri)}
 .ph{position:relative;display:block;overflow:hidden;min-height:112px;background:#8a5a2e}
-.ph svg,.ph img{position:absolute;inset:0;width:100%;height:100%}.ph img{object-fit:cover}
+.ph svg,.ph img{position:absolute;top:0;left:0;width:100%;height:100%}.ph img{object-fit:cover}
 .ph.big{aspect-ratio:1;max-height:320px;width:min(100%,320px);margin:0 auto;border-radius:22px;min-height:0}
 [data-theme=hc] .ph{border:var(--bw) solid #fff}
 table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-bottom:var(--bw) solid var(--bd)}td:last-child{text-align:right;font-weight:700}
 .mut{color:var(--mut);font-size:.9rem}
 .tb{display:flex;gap:8px}.tb button{flex:1}.tb .mc{flex:1.5}
+.mc.live::after{content:" ●";animation:pl 1s infinite}@keyframes pl{50%{opacity:.25}}
 #go{position:sticky;bottom:8px;min-height:64px;font-size:1.2rem}
 #sn{margin:0;font-weight:800;color:var(--pri);font-size:1.15rem}
 #pg{height:12px;border-radius:6px;background:var(--bd);overflow:hidden}#pg i{display:block;height:100%;background:linear-gradient(90deg,var(--sec),var(--pri));transition:width .25s}
-#card{flex:1;display:flex;align-items:center;padding:20px;border-radius:24px;background:var(--card);border:var(--bw) solid var(--bd);box-shadow:var(--sh)}
+#card{cursor:pointer;flex:1;display:flex;align-items:center;padding:20px;border-radius:24px;background:var(--card);border:var(--bw) solid var(--bd);box-shadow:var(--sh)}
 #stp{margin:0;font-size:var(--fs);line-height:1.25;font-weight:800}
 #tm{min-height:1.5em;font-weight:800;font-size:1.3rem;color:var(--sec)}
 .hd{min-height:2.7em;margin:0;padding:8px 12px;border-radius:12px;background:var(--card);border:var(--bw) dashed var(--bd);font-size:.95rem}
@@ -112,7 +114,7 @@ dialog h3{margin:12px 0 2px}dialog ul{margin:0;padding-left:20px}
 </section>
 
 <section id="sc-set" class="sc" hidden>
-  <div class="tb"><button class="bk" data-to="prev">← <span data-i="back"></span></button></div>
+  <div class="tb"><button class="bk" data-to="prev">← <span data-i="back"></span></button><button class="mc"></button></div>
   <h2 data-i="set"></h2>
   <label><span data-i="name"></span><input id="nm" autocomplete="off"></label>
   <h3 data-i="lang"></h3>
@@ -121,14 +123,20 @@ dialog h3{margin:12px 0 2px}dialog ul{margin:0;padding-left:20px}
   <div class="seg"><button class="th" data-th="light" data-i="light"></button><button class="th" data-th="dark" data-i="dark"></button><button class="th" data-th="hc" data-i="hc"></button></div>
   <h3 data-i="size"></h3>
   <div class="seg"><button id="fm" aria-label="Smaller text">A−</button><button id="fp" aria-label="Larger text">A+</button></div>
+  <h3 data-i="vlang"></h3>
+  <div class="seg"><button class="vlb" data-v="en">English</button><button class="vlb" data-v="ms">Bahasa Melayu</button></div>
+  <h3 data-i="dxh"></h3>
+  <div class="seg"><button class="dxb" data-d="full" data-i="dxf"></button><button class="dxb" data-d="half" data-i="dxn"></button></div>
+  <p class="mut" data-i="dxt"></p>
+  <h3 data-i="vt"></h3><p class="mut" data-i="vth"></p><p class="hd"></p>
 </section>
 
 <dialog id="help"><h2 data-i="help"></h2><div id="hbody"></div><button id="hx" class="big" data-i="close" style="width:100%;margin-top:12px"></button></dialog>
 
 <script>
 /* ---------- Translations (interface only; recipe text stays in English) ---------- */
-const T={en:{hi:"Hi{n}! What would you like to cook today?",search:"Search recipes",all:"All",bf:"Breakfast",lu:"Lunch",di:"Dinner",de:"Dessert",eq:"Equipment",bud:"Budget",any:"Any",clr:"Clear filters",none:"0 recipes match",fb:"Showing recipes for your equipment instead (over budget):",ps:"/ serving",start:"Start cooking",ing:"Ingredients",eqn:"Equipment needed",cost:"Total estimated cost",back:"Back",home:"Home",mic:"Mic",on:"ON",off:"OFF",step:"Step",of:"of",next:"Next",pause:"Pause",play:"Play",rep:"Repeat",done:"Cooking complete!",exp:"Explore recipes",again:"Cook again",set:"Settings",lang:"Language",name:"Your name (optional)",theme:"Display mode",light:"Light",dark:"Dark",hc:"High contrast",size:"Text size",heard:"Heard",err:"Didn't catch that. Please try again or tap a button below.",help:"Help",close:"Close",wel:"Welcome to MasakJe!",ask:"What should we call you?",cont:"Continue",skip:"Skip for now",also:"Also needs:",fb2:"Other recipes you might like:",note:"Cooking times are approximate and may vary with the equipment used. All prices are unverified estimates for ingredient portions, not the price of full packages."},
-ms:{hi:"Hai{n}! Apa awak nak masak hari ini?",search:"Cari resipi",all:"Semua",bf:"Sarapan",lu:"Makan tengah hari",di:"Makan malam",de:"Pencuci mulut",eq:"Peralatan",bud:"Bajet",any:"Semua",clr:"Kosongkan penapis",none:"0 resipi sepadan",fb:"Menunjukkan resipi ikut peralatan anda (melebihi bajet):",ps:"/ hidangan",start:"Mula memasak",ing:"Bahan-bahan",eqn:"Peralatan diperlukan",cost:"Jumlah anggaran kos",back:"Kembali",home:"Utama",mic:"Mik",on:"HIDUP",off:"MATI",step:"Langkah",of:"daripada",next:"Seterusnya",pause:"Jeda",play:"Main",rep:"Ulang",done:"Memasak selesai!",exp:"Terokai resipi",again:"Masak semula",set:"Tetapan",lang:"Bahasa",name:"Nama anda (pilihan)",theme:"Mod paparan",light:"Cerah",dark:"Gelap",hc:"Kontras tinggi",size:"Saiz teks",heard:"Didengar",err:"Tidak dapat dengar. Cuba lagi atau tekan butang di bawah.",help:"Bantuan",close:"Tutup",wel:"Selamat datang ke MasakJe!",ask:"Apa nama panggilan awak?",cont:"Teruskan",skip:"Langkau buat masa ini",also:"Turut perlu:",fb2:"Resipi lain yang mungkin anda suka:",note:"Masa memasak adalah anggaran dan berbeza ikut peralatan. Semua harga ialah anggaran belum disahkan untuk kadar bahan, bukan harga pek penuh."}};
+const T={en:{hi:"Hi{n}! What would you like to cook today?",search:"Search recipes",all:"All",bf:"Breakfast",lu:"Lunch",di:"Dinner",de:"Dessert",eq:"Equipment",bud:"Budget",any:"Any",clr:"Clear filters",none:"0 recipes match",fb:"Showing recipes for your equipment instead (over budget):",ps:"/ serving",start:"Start cooking",ing:"Ingredients",eqn:"Equipment needed",cost:"Total estimated cost",back:"Back",home:"Home",mic:"Mic",on:"ON",off:"OFF",step:"Step",of:"of",next:"Next",pause:"Pause",play:"Play",rep:"Repeat",done:"Cooking complete!",exp:"Explore recipes",again:"Cook again",set:"Settings",lang:"Language",name:"Your name (optional)",theme:"Display mode",light:"Light",dark:"Dark",hc:"High contrast",size:"Text size",heard:"Heard",err:"Didn't catch that. Please try again or tap a button below.",help:"Help",close:"Close",wel:"Welcome to MasakJe!",ask:"What should we call you?",cont:"Continue",skip:"Skip for now",also:"Also needs:",fb2:"Other recipes you might like:",net:"Voice needs an internet connection.",vt:"Voice test",vth:"Say a command such as next, back or pause. The line below shows what the app heard.",nomatch:"not a command",vlang:"Voice command language",hint:"Say “next”, “back”, “repeat” or “pause” at any time, even while I am reading.",dxh:"While the app reads aloud",dxf:"Keep listening",dxn:"Pause the mic",dxt:"Keep listening lets you say pause or any command at any time. If the reading sounds quiet or cuts out on your phone, choose Pause the mic.",note:"Cooking times are approximate and may vary with the equipment used. All prices are unverified estimates for ingredient portions, not the price of full packages."},
+ms:{hi:"Hai{n}! Apa awak nak masak hari ini?",search:"Cari resipi",all:"Semua",bf:"Sarapan",lu:"Makan tengah hari",di:"Makan malam",de:"Pencuci mulut",eq:"Peralatan",bud:"Bajet",any:"Semua",clr:"Kosongkan penapis",none:"0 resipi sepadan",fb:"Menunjukkan resipi ikut peralatan anda (melebihi bajet):",ps:"/ hidangan",start:"Mula memasak",ing:"Bahan-bahan",eqn:"Peralatan diperlukan",cost:"Jumlah anggaran kos",back:"Kembali",home:"Utama",mic:"Mik",on:"HIDUP",off:"MATI",step:"Langkah",of:"daripada",next:"Seterusnya",pause:"Jeda",play:"Main",rep:"Ulang",done:"Memasak selesai!",exp:"Terokai resipi",again:"Masak semula",set:"Tetapan",lang:"Bahasa",name:"Nama anda (pilihan)",theme:"Mod paparan",light:"Cerah",dark:"Gelap",hc:"Kontras tinggi",size:"Saiz teks",heard:"Didengar",err:"Tidak dapat dengar. Cuba lagi atau tekan butang di bawah.",help:"Bantuan",close:"Tutup",wel:"Selamat datang ke MasakJe!",ask:"Apa nama panggilan awak?",cont:"Teruskan",skip:"Langkau buat masa ini",also:"Turut perlu:",fb2:"Resipi lain yang mungkin anda suka:",net:"Suara memerlukan sambungan internet.",vt:"Ujian suara",vth:"Sebut arahan seperti next, back atau pause. Baris di bawah menunjukkan apa yang didengar.",nomatch:"bukan arahan",vlang:"Bahasa arahan suara",hint:"Sebut “next”, “back”, “repeat” atau “pause”, atau “seterusnya”, “kembali”, “ulang”, “berhenti” bila-bila masa, walaupun aplikasi sedang membaca.",dxh:"Semasa aplikasi membaca",dxf:"Terus mendengar",dxn:"Jeda mik",dxt:"Terus mendengar membolehkan anda sebut pause atau arahan lain bila-bila masa. Jika bacaan perlahan atau terputus, pilih Jeda mik.",note:"Masa memasak adalah anggaran dan berbeza ikut peralatan. Semua harga ialah anggaran belum disahkan untuk kadar bahan, bukan harga pek penuh."}};
 
 /* ---------- Recipes: id, name, category, equipment tags, equipment text, cost RM, emoji, hue, ingredients "name|qty;..." , steps "a|b|c" ---------- */
 const RC=(id,n,c,eq,et,cost,e,h,ing,st)=>({id,n,c,eq,et,cost,e,h,I:ing.split(";").map(s=>s.split("|")),st:st.split("|")});
@@ -157,10 +165,11 @@ const CATS=["all","bf","lu","di","de"];
 /* ---------- State ---------- */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(_){return null}};
-const S={name:LS("name")||"",lang:LS("lang")||"en",theme:LS("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),fs:+LS("fs")||34};
+const S={name:LS("name")||"",lang:LS("lang")||"en",theme:LS("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),fs:+LS("fs")||34,vl:LS("vl")||"en",dx:LS("dx")||"full"};
 const t=k=>T[S.lang][k]||T.en[k];
 let cat="all",eqs=new Set(),bud=null,q="",cur=R[0],steps=[],i=0,paused=false,muted=false,rate=1,vol=1,micPref=true,want=false,rec,scr="home",prev="home",tmr=0,tEnd=0,lock;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1);
 
 /* ---------- Dish pictures: realistic top-down food scenes drawn in code (no files needed) ---------- */
 let _u=0;
@@ -237,6 +246,8 @@ function applyLang(){
   $$("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));
   $("#bud").innerHTML=`<option value="">${t("bud")}: ${t("any")}</option>`+[3,5,8,10].map(v=>`<option value="${v}" ${bud===v?"selected":""}>${t("bud")}: ≤ RM ${v}</option>`).join("");
   $$(".lg").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==S.lang));
+  $$(".vlb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==S.vl));
+  $$(".dxb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d==S.dx));
   $("#nm").value=S.name;ui();updateMic();home();renderDetail();
   $("#sn").textContent=scr=="cook"?`${t("step")} ${i+1} ${t("of")} ${steps.length}`:"";
 }
@@ -246,13 +257,15 @@ function applyTheme(){
   $$(".th").forEach(b=>b.setAttribute("aria-pressed",b.dataset.th==S.theme));
   $("meta[name=theme-color]").content={light:"#FF6B3D",dark:"#14101F",hc:"#000000"}[S.theme];
 }
-const save=()=>{LS("name",S.name);LS("lang",S.lang);LS("theme",S.theme);LS("fs",S.fs)};
-function go(id){
+const save=()=>{LS("dx",S.dx);LS("vl",S.vl);LS("name",S.name);LS("lang",S.lang);LS("theme",S.theme);LS("fs",S.fs)};
+function go(id,np){
   if(id=="prev")id=prev;
+  const was=scr;
   if(id=="set")prev=scr;
   speechSynthesis.cancel();
   if(scr=="cook"&&id!="cook"&&id!="set"){stopT();try{lock&&lock.release()}catch(_){}}
   scr=id;$$(".sc").forEach(s=>s.hidden=s.id!="sc-"+id);scrollTo(0,0);
+  if(!np&&id!=was){try{history[was=="welcome"?"replaceState":"pushState"]({s:id},"")}catch(_){}}
   if(id=="home")home();if(id=="detail")renderDetail();
   if(id=="welcome"){$("#wph").innerHTML=ph(R[Math.floor(Math.random()*R.length)],1);$("#wn").value=S.name}
   sync();
@@ -260,10 +273,10 @@ function go(id){
 
 /* ---------- Cooking mode ---------- */
 function startCook(){
-  steps=cur.st;i=0;go("cook");show();
+  steps=cur.st;i=0;go("cook");show();flash(micPref&&SR?t("hint"):"");
   try{navigator.wakeLock.request("screen").then(l=>lock=l)}catch(_){}
 }
-const stepText=()=>`${t("step")} ${i+1}. ${steps[i]}`;
+const stepText=()=>`Step ${i+1}. ${steps[i]}`;
 function show(){
   const n=steps.length;
   $("#sn").textContent=`${t("step")} ${i+1} ${t("of")} ${n}`;
@@ -271,18 +284,23 @@ function show(){
   paused=false;ui();speak(stepText());
 }
 const ui=()=>{$("#bp").textContent=paused?"▶ "+t("play"):"⏸ "+t("pause")};
+let speaking=false,spoken="",spokeAt=0,startedAt=0,uid=0,hold=false;
+const plain=x=>x.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 function speak(x){
   speechSynthesis.cancel();if(muted)return;
-  const u=new SpeechSynthesisUtterance(x);u.rate=rate;u.volume=vol;u.lang=S.lang=="ms"?"ms-MY":"en-US";speechSynthesis.speak(u);
+  const u=new SpeechSynthesisUtterance(x),id=++uid;u.rate=rate;u.volume=vol;u.lang="en-US";spoken=plain(x);
+  u.onstart=()=>{if(id!=uid)return;speaking=true;startedAt=Date.now();if(S.dx=="half"&&want&&rec){hold=true;try{rec.stop()}catch(_){}}};
+  const fin=()=>{if(id!=uid)return;speaking=false;spokeAt=Date.now();if(hold){hold=false;startRec()}};
+  u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);
 }
 function next(){
-  if(i>=steps.length-1){$("#dnb").innerHTML=ph(cur,1);go("done");speak(t("done"));return}
+  if(i>=steps.length-1){$("#dnb").innerHTML=ph(cur,1);go("done");speak("Cooking complete!");return}
   i++;show();
 }
 const back=()=>{i=Math.max(0,i-1);show()};
 const pause=()=>{speechSynthesis.cancel();paused=true;ui()};
 const play=()=>{paused=false;ui();speak(stepText())};
-const ingText=()=>t("ing")+": "+cur.I.map(([a,b])=>b+" "+a).join(", ");
+const ingText=()=>"Ingredients: "+cur.I.map(([a,b])=>b+" "+a).join(", ");
 
 /* ---------- Timer ---------- */
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
@@ -294,8 +312,12 @@ function tick(){
   $("#tm").textContent="⏱ "+fmt(left());
 }
 function stopT(){clearInterval(tmr);tmr=0;$("#tm").textContent=""}
-function beep(){try{const a=new AudioContext();[0,.5,1].forEach(d=>{const o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}catch(_){}}
+let AC,unl=false;
+function unlock(){if(unl)return;unl=true;try{AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(_){}try{speechSynthesis.speak(new SpeechSynthesisUtterance(""))}catch(_){}}
+document.addEventListener("click",unlock);document.addEventListener("touchend",unlock);
+function beep(){try{const a=AC||new(window.AudioContext||window.webkitAudioContext)();a.resume&&a.resume();[0,.5,1].forEach(d=>{const o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}catch(_){}}
 
+const dlg=$("#help"),openH=()=>dlg.showModal?dlg.showModal():dlg.setAttribute("open",""),closeH=()=>dlg.close?dlg.close():dlg.removeAttribute("open"),isH=()=>dlg.hasAttribute("open");
 /* ---------- Voice commands (first match wins) ---------- */
 const CMDS=[],c=(g,say,re,f)=>CMDS.push({g,say,re:new RegExp(re),f});
 const size=d=>{S.fs=Math.max(24,Math.min(64,S.fs+d));save();applyTheme()};
@@ -304,7 +326,7 @@ c("Timer","stop timer · cancel timer","(stop|cancel|clear|reset) (the )?timer",
 c("Timer","time left · how long left","(time|how long|how much).*(left|remaining)",()=>speak(tmr?words(left())+" left":"No timer is running"));
 c("Information","cost · price · total","cost|price|total",()=>speak("This meal costs about RM "+cur.cost.toFixed(2)+" per serving"));
 c("Information","ingredients · what do I need · bahan","ingredient|what do i need|bahan",()=>speak(ingText()));
-c("Information","help · commands · what can I say · bantuan","\\bhelp\\b|commands|what can i say|bantuan",()=>{speak("You can say next, back, repeat, pause, play, ingredients, set timer, or home.");$("#help").showModal()});
+c("Information","help · commands · what can I say · bantuan","\\bhelp\\b|commands|what can i say|bantuan",()=>{speak("You can say next, back, repeat, pause, play, ingredients, set timer, or home.");openH()});
 c("Navigation","step 3 · go to step 3 · langkah 3","(?:step|langkah) (\\d+)",m=>{const n=+m[1];if(n>=1&&n<=steps.length){i=n-1;show()}else speak("There is no step "+n)});
 c("Navigation","last step · final step","last step|final step|langkah akhir",()=>{i=steps.length-1;show()});
 c("Navigation","start over · restart · first step · mula semula","start over|restart|first step|begin again|mula semula",()=>{i=0;show()});
@@ -317,7 +339,7 @@ c("Voice","louder · volume up","louder|volume up|turn it up",()=>{vol=Math.min(
 c("Voice","quieter · softer · volume down","quieter|softer|volume down|turn it down",()=>{vol=Math.max(.25,vol-.25);speak("Quieter")});
 c("Display","bigger · larger · zoom in","bigger|larger|zoom in",()=>size(6));
 c("Display","smaller · zoom out","smaller|zoom out",()=>size(-6));
-c("Navigation","home · exit · quit · menu · close · keluar","\\b(exit|quit|home|menu|close|keluar)\\b",()=>{if($("#help").open)$("#help").close();else go("home")});
+c("Navigation","home · exit · quit · menu · close · keluar","\\b(exit|quit|home|menu|close|keluar)\\b",()=>{if(isH())closeH();else go("home")});
 c("Navigation","back · rewind · previous · go back · undo · kembali","\\b(back|rewind|previous|undo|kembali|sebelum)\\b",back);
 c("Navigation","next · skip · forward · go on · done · seterusnya · lepas","\\b(next|skip|forward|go on|done|finished|seterusnya|lepas)\\b",next);
 c("Playback","pause · stop · hold on · wait · diam · berhenti","\\b(pause|stop|hold on|wait|diam|berhenti|tunggu)\\b",pause);
@@ -325,34 +347,68 @@ c("Playback","play · resume · continue · read · start · mula · sambung","\
 const DET=[{re:/start|cook|mula/,f:startCook},{re:/ingredient|bahan/,f:()=>speak(ingText())},{re:/back|home|exit|keluar|kembali/,f:()=>go("home")}];
 const DON=[{re:/again|ulang|restart/,f:startCook},{re:/explore|home|recipes|menu|exit|keluar/,f:()=>go("home")}];
 const W="zero one two three four five six seven eight nine ten".split(" ");
-const norm=x=>x.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten)\b/g,w=>W.indexOf(w)).replace(/\s+/g," ").trim();
+const VOC="next back repeat pause play stop resume continue step timer minutes seconds louder quieter slower faster bigger smaller mute unmute previous forward rewind ingredients again cost seterusnya kembali ulang berhenti diam mula sambung langkah bahan bantuan tunggu".split(" ");
+const FIX={necks:"next",nex:"next",nexed:"next",text:"next",nest:"next",bag:"back",pack:"back",bach:"back",black:"back",paws:"pause",pours:"pause",pose:"pause",paul:"pause",polls:"pause",pawn:"pause",repeats:"repeat",replay:"repeat",repeated:"repeat",clay:"play",pray:"play",plane:"play",stopped:"stop",stops:"stop",steps:"step",stuff:"step",skipped:"skip"};
+const ed=(a,b)=>{const m=a.length,n=b.length;let p=[];for(let j=0;j<=n;j++)p[j]=j;for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[n]};
+const fz=w=>{if(FIX[w])return FIX[w];if(w.length<4||VOC.includes(w)||/\d/.test(w))return w;let b=w,bd=9;for(const v of VOC){const d=ed(w,v);if(d<bd){bd=d;b=v}}return bd<=(w.length>=7?2:1)?b:w};
+/* Normalise speech: numbers as digits; in short phrases, fix common mishearings and near-misses (e.g. "necks" -> "next") */
+const norm=x=>{const p=plain(x).replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten)\b/g,w=>W.indexOf(w)),a=p.split(" ");return a.length<=3?a.map(fz).join(" "):p};
 const flash=m=>$$(".hd").forEach(e=>e.textContent=m);
-function handle(raw){
-  const x=norm(raw),L=scr=="cook"?CMDS:scr=="detail"?DET:scr=="done"?DON:[];
-  const k=L.find(y=>y.re.test(x));
-  if(!k){flash(`${t("heard")}: "${raw.trim()}". ${t("err")}`);return}
-  flash(`${t("heard")}: "${raw.trim()}"`);k.f(x.match(k.re),x);
+/* Ignore the app's own voice picked up by the microphone */
+const echoed=x=>{
+  if(!spoken||!((speaking&&Date.now()-startedAt<20000)||Date.now()-spokeAt<600))return false;
+  const p=plain(x),w=p.split(" ");
+  if(w.length<2)return speaking&&spoken.split(" ").includes(p);
+  if(spoken.includes(p))return true;
+  if(w.length>=3){const s=new Set(spoken.split(" "));return w.filter(y=>s.has(y)).length/w.length>=.7}
+  return false;
+};
+const match=x=>{const n=norm(x),L=scr=="cook"||scr=="set"?CMDS:scr=="detail"?DET:scr=="done"?DON:[];/* long sentences are conversation, not commands */return{x:n,k:n.split(" ").length>7?null:L.find(y=>y.re.test(n))}};
+let lastX="",lastT=0;
+/* alts = the recogniser's alternative transcripts; the first one that matches a command wins */
+function handle(alts){
+  alts=[].concat(alts);
+  if(echoed(alts[0]))return;
+  const ms=alts.map(match),h=ms.find(m=>m.k),raw=alts[ms.indexOf(h)]||alts[0];
+  if(scr=="set"){flash(`${t("heard")}: "${raw.trim()}" `+(h?"→ "+(h.k.say||"").split(" · ")[0]:"("+t("nomatch")+")"));return}
+  if(!h){flash(`${t("heard")}: "${alts[0].trim()}". ${t("err")}`);return}
+  if(h.x===lastX&&Date.now()-lastT<1200)return;
+  lastX=h.x;lastT=Date.now();
+  flash(`${t("heard")}: "${raw.trim()}"`);
+  try{navigator.vibrate&&navigator.vibrate(25)}catch(_){}
+  h.k.f(h.x.match(h.k.re),h.x);
 }
 
-/* ---------- Speech recognition: acts on short commands before the sentence is finished ---------- */
-const EARLY=/^(next|back|repeat|pause|play|skip)$/,seen=new Set();
+/* ---------- Speech recognition: 3 alternatives, early action on short commands, auto-restart ---------- */
+const EARLY=/^(next|back|repeat|pause|play)$/,HUSH=/^(stop|wait|hold on|hold|diam|berhenti|tunggu)$/,seen=new Set();
+let lastStart=0;
+const live=on=>$$(".mc").forEach(b=>b.classList.toggle("live",on));
+function startRec(){
+  if(!rec||!want||hold)return;
+  rec.lang=S.vl=="ms"?"ms-MY":"en-US";lastStart=Date.now();
+  try{rec.start()}catch(_){}
+}
 function listen(on){
   want=on;
   if(!SR)return;
-  if(!on){if(rec)rec.stop();return}
+  if(!on){hold=false;if(rec)try{rec.stop()}catch(_){}return}
   if(!rec){
-    rec=new SR();rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
-    rec.onstart=()=>seen.clear();
+    rec=new SR();rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=3;
+    rec.onstart=()=>{seen.clear();live(true)};
     rec.onresult=e=>{for(let k=e.resultIndex;k<e.results.length;k++){
-      const r=e.results[k],x=r[0].transcript;
-      if(seen.has(k))continue;
-      if(r.isFinal||EARLY.test(norm(x))){seen.add(k);handle(x)}}};
-    rec.onend=()=>{if(want)try{rec.start()}catch(_){}};
-    rec.onerror=e=>{if(e.error=="not-allowed"||e.error=="service-not-allowed"){want=false;micPref=false;updateMic();flash("Microphone blocked. Allow mic access, or use the buttons.")}};
+      const r=e.results[k];if(seen.has(k))continue;
+      const alts=Array.from(r).map(a=>a.transcript);
+      if(r.isFinal){seen.add(k);handle(alts)}
+      else{const n=norm(alts[0]);if(EARLY.test(n)&&!echoed(alts[0])){seen.add(k);handle([alts[0]])}else if(HUSH.test(n)&&speaking&&!echoed(alts[0])){speechSynthesis.cancel()}}}};
+    rec.onend=()=>{live(false);if(want&&!hold)setTimeout(startRec,Date.now()-lastStart<1500?700:60)};
+    rec.onerror=e=>{
+      if(e.error=="not-allowed"||e.error=="service-not-allowed"){want=false;micPref=false;updateMic();flash("Microphone blocked. Allow mic access, or use the buttons.")}
+      else if(e.error=="network")flash(t("net"));
+    };
   }
-  rec.lang=S.lang=="ms"?"ms-MY":"en-US";try{rec.start()}catch(_){}
+  startRec();
 }
-const sync=()=>listen(micPref&&["detail","cook","done"].includes(scr));
+const sync=()=>listen(micPref&&["detail","cook","done","set"].includes(scr));
 function updateMic(){$$(".mc").forEach(b=>{b.textContent=`🎤 ${t("mic")} ${micPref?t("on"):t("off")}`;b.setAttribute("aria-pressed",micPref)})}
 
 /* ---------- Events ---------- */
@@ -365,7 +421,9 @@ document.addEventListener("click",e=>{
   else if(b.classList.contains("hm"))go("home");
   else if(b.classList.contains("mc")){micPref=!micPref;updateMic();sync()}
   else if(b.classList.contains("th")){S.theme=b.dataset.th;save();applyTheme()}
-  else if(b.classList.contains("lg")){S.lang=b.dataset.l;save();applyLang();if(want)rec&&rec.stop()}
+  else if(b.classList.contains("lg")){S.lang=b.dataset.l;save();applyLang()}
+  else if(b.classList.contains("dxb")){S.dx=b.dataset.d;save();applyLang()}
+  else if(b.classList.contains("vlb")){S.vl=b.dataset.v;save();applyLang();if(want&&rec)try{rec.stop()}catch(_){}}
 });
 $("#eqlist").onchange=e=>{e.target.checked?eqs.add(e.target.value):eqs.delete(e.target.value);home()};
 $("#bud").onchange=e=>{bud=e.target.value?+e.target.value:null;home()};
@@ -377,8 +435,9 @@ $("#wc").onclick=()=>enter($("#wn").value.trim());
 $("#ws").onclick=()=>enter(S.name);
 $("#wn").onkeydown=e=>{if(e.key=="Enter")$("#wc").click()};
 $("#go").onclick=startCook;$("#ex").onclick=()=>go("home");$("#ag").onclick=startCook;
+$("#card").onclick=()=>paused?play():pause();
 $("#bn").onclick=next;$("#bb").onclick=back;$("#bp").onclick=()=>paused?play():pause();$("#br").onclick=play;
-$("#bh").onclick=()=>$("#help").showModal();$("#hx").onclick=()=>$("#help").close();
+$("#bh").onclick=openH;$("#hx").onclick=closeH;
 $("#nm").oninput=e=>{S.name=e.target.value.trim();save();home()};
 $("#fm").onclick=()=>size(-4);$("#fp").onclick=()=>size(4);
 
@@ -386,7 +445,8 @@ const g={};CMDS.forEach(x=>(g[x.g]=g[x.g]||[]).push(x.say));
 $("#hbody").innerHTML=Object.entries(g).map(([k,v])=>`<h3>${k}</h3><ul>${v.map(x=>`<li>${x}</li>`).join("")}</ul>`).join("")+`<h3>Recipe page</h3><ul><li>start cooking · ingredients · back · home</li></ul><h3>Finished screen</h3><ul><li>cook again · explore recipes · home</li></ul>`;
 if(!SR)flash("Voice commands need Chrome, Edge or Safari. Use the buttons instead.");
 applyTheme();applyLang();
-LS("named")?go("home"):go("welcome");
+{const st=LS("named")?"home":"welcome";try{history.replaceState({s:st},"")}catch(_){}go(st,true)}
+addEventListener("popstate",e=>go((e.state&&e.state.s)||"home",true));
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>

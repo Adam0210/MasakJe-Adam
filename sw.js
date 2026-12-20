@@ -1,5 +1,5 @@
 /* Keeps the app loadable without a connection. Network first, so updates appear right after you redeploy. */
-const C="masakje-v5",A=["./","index.html","apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png"];
+const C="masakje-v6",A=["./","index.html","apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
